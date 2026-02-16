@@ -1,0 +1,196 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* ================= LOGO ================= */
+.logo {
+  text-align: center;
+  max-width: 140px;
+  margin: 1rem auto;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+/* ================= FONDO ================= */
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(to right, #009fe3b7, #009fe3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================= FORMULARIO ================= */
+.form-box {
+  width: 100%;
+  max-width: 1400px;
+  padding: 18px 25px;
+  background: #c1edfd;
+  box-shadow: 5px 20px 50px #0077ff;
+  border-radius: 15px;
+}
+
+/* ================= INPUTS ================= */
+.input-field {
+  width: 100%;
+  padding: 14px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: white;
+  font-family: sans-serif;
+}
+
+/* ================= SELECT ================= */
+.select-field {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%23009FE3' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+
+  cursor: pointer;
+}
+
+.select-field option[disabled] {
+  color: #999;
+}
+
+/* ================= BOTÓN ================= */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: linear-gradient(to right, #10bbff71, #009fe3);
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.radio-sexo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-sexo p {
+  margin: 0;
+  font-size: 14px;
+  color: #999;
+}
+
+/* Contenedor de opciones */
+.radio-options {
+  display: flex;
+  gap: 25px;
+}
+
+/* Label completo clickeable */
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #474747;
+}
+
+/* Radio personalizado */
+.radio-item input[type="radio"] {
+  accent-color: #009fe3;
+  cursor: pointer;
+}
+
+/* ================= BOTÓN EFECTO ================= */
+.button {
+  position: relative;
+  z-index: 1;
+}
+
+.button::before,
+.button::after {
+  content: "";
+  position: absolute;
+  transition: all 0.4s;
+  z-index: -1;
+}
+
+.button::before {
+  inset: 0;
+  background: #10bbff8b;
+  border-radius: 60px;
+}
+
+.button::after {
+  width: 35px;
+  height: 35px;
+  right: 10px;
+  bottom: 10px;
+  background: #ffffff55;
+  backdrop-filter: blur(5px);
+  border-radius: 50%;
+}
+
+.button:hover::after {
+  width: 100%;
+  height: 100%;
+  border-radius: 60px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 576px) {
+  .form-box {
+    padding: 20px;
+  }
+
+  .logo {
+    max-width: 140px;
+  }
+
+  .input-field {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .submit-btn {
+    padding: 12px;
+  }
+}
+
+.registro-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: 10px 0;
+}
+
+/* Botón verde */
+.btn-volver {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+}
+
+.registro-container {
+  width: 100%;
+  max-width: 520px; /* antes seguramente 400–450 */
+  padding: 25px;
+}

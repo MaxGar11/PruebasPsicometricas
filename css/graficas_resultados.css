@@ -1,0 +1,107 @@
+body {
+    background: linear-gradient(to right, #a1d8f0e8 ,#a1d8f0e8);
+}
+
+/* ===============================
+   Contenido de cada TAB como card
+   =============================== */
+
+.tabs-soft-content {
+  background: transparent; /* deja que cada tab controle su fondo */
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Cada panel (tab) */
+.tabs-soft-content > .tab-pane {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.25rem 1.25rem 1.5rem;
+
+  /* separación visual del nav */
+  margin-top: 0.75rem;
+
+  /* sombra elegante */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+
+  /* transición suave al cambiar de tab */
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+/* Animación leve al mostrarse */
+.tabs-soft-content > .tab-pane.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tabs-soft-content > .tab-pane.fade:not(.show) {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+/* Opcional: mejorar separación en móvil */
+@media (max-width: 576px) {
+  .tabs-soft-content > .tab-pane {
+    padding: 1rem;
+    border-radius: 14px;
+  }
+}
+
+.grafica-card {
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.grafica-box {
+    position: relative;
+    height: 460px;   /* 🔥 CLAVE */
+    padding: 12px;
+}
+@media (max-width: 992px) {
+    .grafica-box {
+        height: 380px;
+    }
+}
+
+@media (max-width: 576px) {
+    .grafica-box {
+        height: 320px;
+    }
+}
+
+/* Contenedor de chart: altura responsiva */
+.chart-card {
+  height: 520px;          /* desktop */
+}
+
+@media (max-width: 991.98px) { /* < lg */
+  .chart-card {
+    height: 420px;        /* tablet */
+  }
+}
+
+@media (max-width: 575.98px) { /* < sm */
+  .chart-card {
+    height: 320px;        /* móvil */
+  }
+}
+
+.table-card {
+  height: 520px;         
+  overflow: auto;
+}
+
+@media (max-width: 991.98px) {
+  .table-card {
+    height: auto;         
+    max-height: 360px;    
+  }
+}
+
+/* que el canvas llene el card */
+.chart-wrap {
+  position: relative;
+  height: 100%;
+}
+

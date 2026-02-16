@@ -1,0 +1,110 @@
+
+.card.shadow-sm {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.card.shadow-sm:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Estilo para el contenedor de la gráfica */
+.chart-box {
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.chart-box h5 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Estilo para el canvas de las gráficas */
+.chart-box canvas {
+    max-height: 350px;
+    padding: 10px 0;
+}
+
+/* Estilo para el contenedor de las gráficas */
+.row.g-4 {
+    row-gap: 1.5rem !important;
+}
+
+/* Animación suave al cargar */
+.card {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Delay para cada tarjeta */
+.row.g-4 > .col-md-6:nth-child(1) .card {
+    animation-delay: 0.1s;
+}
+
+.row.g-4 > .col-md-6:nth-child(2) .card {
+    animation-delay: 0.2s;
+}
+
+.row.g-4 > .col-md-6:nth-child(3) .card {
+    animation-delay: 0.3s;
+}
+
+.row.g-4 > .col-md-6:nth-child(4) .card {
+    animation-delay: 0.4s;
+}
+
+/* Mejoras para dispositivos móviles */
+@media (max-width: 768px) {
+    .chart-box {
+        padding: 20px 15px;
+    }
+    
+    .chart-box h5 {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .chart-box canvas {
+        max-height: 280px;
+    }
+}
+
+/* Estilo adicional para el título de la sección */
+.fw-bold.mb-0 {
+    color: #2d3748;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+/* Fondo suave para el contenedor principal */
+.container.my-4 {
+    background: transparent;
+    border-radius: 16px;
+}
+
+/* Ajuste de espaciado */
+.d-flex.justify-content-between.align-items-center.mb-3 {
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+}

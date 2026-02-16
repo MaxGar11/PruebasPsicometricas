@@ -1,0 +1,206 @@
+/* Botones */
+
+/* Botones del index */
+.btn-shadow10 {
+  background-color:#ffffff97;
+  border: 2px solid#00c8ff76;
+  border-radius: 20px;
+  box-shadow: #009fe328  4px 4px 0 0;
+  color:#000000;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0 18px;
+  line-height: 50px;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.btn-shadow10:hover {
+  background-color:#009FE3 ;
+}
+
+.btn-shadow10:active {
+  box-shadow:#009fe369  2px 2px 0 0;
+  transform: translate(2px, 2px);
+}
+/* Fin de botones del index */
+
+/* Boton del registro */
+.btnregistrar{
+  font-size: 18px;
+  display: inline-block;
+  outline: 0;
+  border: 0;
+  cursor: pointer;
+  background: radial-gradient( 100% 100% at 100% 0%, #009fe3ac  0%, #009fe353  100% );
+  padding: 0 2em;
+  border-radius: 0.3em;
+  color: #000000;
+  height: 2.6em;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.btnregistrar:hover {
+  box-shadow: 0px 0.1em 0.2em rgb(45 35 66 / 40%), 0px 0.4em 0.7em -0.1em rgb(45 35 66 / 30%), inset 0px -0.1em 0px #007bff50;
+  transform: translateY(-0.1em);
+}
+
+.btnregistrar:active {
+  box-shadow: inset 0px 0.1em 0.6em #011fff57;
+  transform: translateY(0em);
+}
+
+ /* =========================================================
+   BOTONES DE ACCIÓN (Atrás / PDF / Salir)
+   Funciona con tu HTML: <a class="Btnatras accion"> ... </a>
+   ========================================================= */
+
+/* Base común (solo para los 3 botones) */
+.accion.Btnatras,
+.accion.Btnpdf,
+.accion.Btnsalir {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+
+  height: 45px;             /* conservas altura */
+  padding: 0 .95rem;        /* ahora tiene “pill” */
+  border-radius: 999px;
+
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+
+  /* Evita que se haga barra o se estire raro */
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+
+  /* Transiciones elegantes */
+  transition:
+    transform 220ms cubic-bezier(.2,.8,.2,1),
+    box-shadow 220ms cubic-bezier(.2,.8,.2,1),
+    filter 220ms cubic-bezier(.2,.8,.2,1),
+    background-color 220ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* Icono en “burbuja” */
+.accion.Btnatras .sign,
+.accion.Btnpdf .sign,
+.accion.Btnsalir .sign {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255,255,255,.16);
+  transition:
+    transform 220ms cubic-bezier(.2,.8,.2,1),
+    background-color 220ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* SVG */
+.accion.Btnatras .sign svg,
+.accion.Btnpdf .sign svg,
+.accion.Btnsalir .sign svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  opacity: .95;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* Texto: ahora normal (sin absolute), para que no “jale” el layout */
+.accion.Btnatras .text,
+.accion.Btnpdf .text,
+.accion.Btnsalir .text {
+  position: static;  /* <- quita el comportamiento raro del width 0% */
+  width: auto;
+  opacity: 1;
+  padding: 0;
+
+  font-size: 1.05em;
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: #fff;
+}
+
+/* Hover suave (sin cambiar ancho) */
+.accion.Btnatras:hover,
+.accion.Btnpdf:hover,
+.accion.Btnsalir:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+/* Hover micro del icono */
+.accion.Btnatras:hover .sign,
+.accion.Btnpdf:hover .sign,
+.accion.Btnsalir:hover .sign {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.20);
+}
+
+.accion.Btnatras:hover .sign svg,
+.accion.Btnpdf:hover .sign svg,
+.accion.Btnsalir:hover .sign svg {
+  transform: scale(1.06);
+}
+
+/* Click */
+.accion.Btnatras:active,
+.accion.Btnpdf:active,
+.accion.Btnsalir:active {
+  transform: translateY(0) scale(.99);
+}
+
+/* Accesibilidad */
+.accion.Btnatras:focus-visible,
+.accion.Btnpdf:focus-visible,
+.accion.Btnsalir:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 .25rem rgba(13,110,253,.25);
+}
+
+/* ===== Colores / variantes ===== */
+.Btnatras.accion {
+  background: linear-gradient(135deg, rgba(25,135,84,.96), rgba(25,135,84,.75));
+  box-shadow: 0 10px 22px rgba(25,135,84,.18);
+}
+.Btnatras.accion:hover { box-shadow: 0 14px 28px rgba(25,135,84,.24); }
+
+.Btnpdf.accion {
+  background: linear-gradient(135deg, rgba(13,110,253,.96), rgba(13,110,253,.72));
+  box-shadow: 0 10px 22px rgba(13,110,253,.18);
+}
+.Btnpdf.accion:hover { box-shadow: 0 14px 28px rgba(13,110,253,.24); }
+
+.Btnsalir.accion {
+  background: linear-gradient(135deg, rgba(220,53,69,.96), rgba(220,53,69,.74));
+  box-shadow: 0 10px 22px rgba(220,53,69,.18);
+}
+.Btnsalir.accion:hover { box-shadow: 0 14px 28px rgba(220,53,69,.24); }
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .accion.Btnatras,
+  .accion.Btnpdf,
+  .accion.Btnsalir,
+  .accion.Btnatras .sign,
+  .accion.Btnpdf .sign,
+  .accion.Btnsalir .sign,
+  .accion.Btnatras .sign svg,
+  .accion.Btnpdf .sign svg,
+  .accion.Btnsalir .sign svg {
+    transition: none !important;
+  }
+}

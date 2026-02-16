@@ -1,0 +1,16 @@
+body{
+    margin: 0;
+    padding: 0;
+}
+.gradient-custom {    
+    background: linear-gradient(to right, #009fe3b7 ,#009fe3);
+}
+
+.form-box{
+    background: #61c7f04b;
+    box-shadow: 5px 20px 50px #0077ff7e;
+}
+
+.titulo{
+  color: rgba(0, 0, 0, 0.522);
+}

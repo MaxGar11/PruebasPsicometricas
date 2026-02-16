@@ -1,0 +1,19 @@
+body {
+    background: linear-gradient(to right, #a1d8f0e8 ,#a1d8f0e8);
+}
+
+#PreguntasCleaver {
+    border-radius: 1rem;
+    background-color: white;
+    padding: 1rem;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-danger:hover {
+    color: #fff;
+}
