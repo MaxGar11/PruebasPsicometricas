@@ -43,9 +43,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
-    $sqlCheck = "SELECT id FROM usuarios WHERE user = ? OR nombre = ? OR apellidos = ?";
+    $sqlCheck = "SELECT id FROM usuarios WHERE user = ?";
     $stmtCheck = mysqli_prepare($conn, $sqlCheck);
-    mysqli_stmt_bind_param($stmtCheck, "sss", $user, $nombre, $apellidos);
+    mysqli_stmt_bind_param($stmtCheck, "s", $user);
     mysqli_stmt_execute($stmtCheck);
     mysqli_stmt_store_result($stmtCheck);
 

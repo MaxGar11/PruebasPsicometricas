@@ -475,6 +475,15 @@
 </body>
 
 <script>
+    setInterval(() => {
+        fetch('keepalive.php', {
+            method: 'POST',
+            credentials: 'same-origin'
+        });
+    }, 60000);
+</script>
+
+<script>
     //Sweet Alert para envio de preguntas, procesar envio
     document.getElementById('Form16PF').addEventListener('submit', function() {
         Swal.fire({

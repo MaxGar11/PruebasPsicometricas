@@ -125,17 +125,17 @@
           // Obtener selects MÁS y MENOS de la tarjeta
           const mas = card.querySelector('.cleaver-mas');
           const menos = card.querySelector('.cleaver-menos');
-          
+
           // Resetear estado de error
           card.classList.remove('cleaver-error');
-          
+
           // Validar si son iguales los valores seleccionados
           if (mas && menos && mas.value && menos.value && mas.value === menos.value) {
             card.classList.add('cleaver-error');
             error = true;
           }
         });
-        
+
         // Habilitar o deshabilitar el botón de envío según el estado de error
         btnEnviar.disabled = error;
       }
@@ -398,17 +398,26 @@
 </body>
 
 <script>
-  //Sweet Alert para envio de respuestas, procesar envio
-document.getElementById('cleaverForm').addEventListener('submit', function () {
-    Swal.fire({
-        title: 'Enviando prueba...',
-        html: 'Por favor espera un momento',
-        allowOutsideClick: false,
-        didOpen: () => {
-            Swal.showLoading();
-        }
+  setInterval(() => {
+    fetch('keepalive.php', {
+      method: 'POST',
+      credentials: 'same-origin'
     });
-});
+  }, 60000);
+</script>
+
+<script>
+  //Sweet Alert para envio de respuestas, procesar envio
+  document.getElementById('cleaverForm').addEventListener('submit', function() {
+    Swal.fire({
+      title: 'Enviando prueba...',
+      html: 'Por favor espera un momento',
+      allowOutsideClick: false,
+      didOpen: () => {
+        Swal.showLoading();
+      }
+    });
+  });
 </script>
 
 <script>
@@ -428,7 +437,7 @@ document.getElementById('cleaverForm').addEventListener('submit', function () {
       // Render tiempo
       const minutos = Math.floor(tiempoRestante / 60);
       const segundos = tiempoRestante % 60;
-      
+
       // Actualizar el texto del temporizador
       if (tiempoSpan) {
         tiempoSpan.textContent =
@@ -466,7 +475,7 @@ document.getElementById('cleaverForm').addEventListener('submit', function () {
         } else {
           alert('Tiempo agotado. Tu tiempo ha finalizado.');
         }
-        
+
         // Deshabilitar el botón de envío
         if (btnSubmit) btnSubmit.disabled = true;
         return;

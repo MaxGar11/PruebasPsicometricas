@@ -90,8 +90,7 @@ try {
 
         // ================= DESTINATARIOS =================
         $mail->setFrom('no-reply-vinculacion@savestudiomx.com', 'Vinculación Save Studio');
-        $mail->addAddress('gar.rimax11@gmail.com', 'Maximiliano García');
-        // $mail->addAddress('vinculacion@savestudiomx.com', 'Vinculación Save Studio');
+        $mail->addAddress('vinculacion@savestudiomx.com', 'Vinculación Save Studio');
 
         // ================ CONTENIDO DEL EMAIL ================
         $mail->isHTML(true);

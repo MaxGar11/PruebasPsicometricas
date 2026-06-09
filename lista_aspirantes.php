@@ -1,6 +1,8 @@
 <!--
     Este archivo lista los aspirantes que han respondido alguna de las dos pruebas y marca
-    qué prueba.
+    qué prueba, usando DataTables para mostrar la información de forma ordenada y con buscador.
+    Donde se crea la tabla de los aspirantes, y se realizan las consultas para obtener cada usuario que ha presentado cada prueba,
+    se llama tabla_resultados.php
     Cada aspirante dentro de este listado tiene un boton que permite observar las graficas del usuario
     seleccionado, para ello se manda a la página de graficas_resultados.php el id del aspirante seleccionado
 -->
@@ -18,6 +20,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
 </head>
 
 <body>
@@ -41,33 +44,6 @@
     <?php
         unset($_SESSION['icono'], $_SESSION['titulo'], $_SESSION['mensaje']);
     } ?>
-
-    <?php
-
-    include("conexion.php");
-    /* Query de listado de usuarios */
-    $sql_usuarios = "SELECT u.id, u.nombre, u.apellidos, u.user, u.cleaver_realizado, u.16pf_realizado, u.intentos_cleaver, u.intentos_16pf
-        FROM usuarios u
-        WHERE u.activo = 1 AND (u.cleaver_realizado = 1 OR u.16pf_realizado = 1)
-        ORDER BY u.id";
-
-    $resultado_usuarios = mysqli_query($conn, $sql_usuarios);
-    $usuarios = [];
-    while ($fila = mysqli_fetch_assoc($resultado_usuarios)) {
-        $id = $fila['id'];
-        if (!isset($usuarios[$id])) {
-            $usuarios[$id] = [
-                'nombre' => $fila['nombre'],
-                'apellidos' => $fila['apellidos'],
-                'user' => $fila['user'],
-                'cleaver_realizado' => $fila['cleaver_realizado'],
-                '16pf_realizado' => $fila['16pf_realizado'],
-                'intentos_cleaver' => $fila['intentos_cleaver'],
-                'intentos_16pf' => $fila['intentos_16pf']
-            ];
-        }
-    }
-    ?>
 
     <div class="row align-items-center p-2">
 
@@ -99,62 +75,88 @@
     <div class="container my-4" id="Listado_respuestas">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h4 class="fw-bold text-center">Resultados de aspirantes</h4>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+            <div>
+                <select id="filtro_prueba" class="form-select">
+                    <option value="all">Pruebas: Todas</option>
+                    <option value="cleaver">Cleaver</option>
+                    <option value="16pf">16pf</option>
+                </select>
+            </div>
+            <div class="input-group" style="max-width:420px;">
+                <input id="search" class="form-control" placeholder="Buscar por nombre o usuario...">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+            </div>
 
         </div>
-        <div class="table-responsive shadow-sm rounded">
-            <table class="table align-middle mb-0">
-                <thead class="table-light">
-                    <tr class="text-center">
-                        <th>Nombre</th>
-                        <th>Usuario</th>
-                        <th>Prueba Cleaver</th>
-                        <th>Prueba 16PF</th>
-                        <th>Gráficas</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($usuarios as $id => $bloque): ?>
-                        <tr class="text-center">
-                            <td><?= $bloque['nombre'] . ' ' . $bloque['apellidos'] ?></td>
-                            <td><?= $bloque['user'] ?></td>
-                            <td>
-                                <?php
-                                if ($bloque['cleaver_realizado'] == 1) {
-                                    echo '<span class="badge bg-success">Hecho</span>';
-                                } else {
-                                    echo '<span class="badge bg-secondary">No hecho</span>';
-                                }
-                                ?>
-                            </td>
-                            <td>
-                                <?php
-                                if ($bloque['16pf_realizado'] == 1) {
-                                    echo '<span class="badge bg-success">Hecho</span>';
-                                } else {
-                                    echo '<span class="badge bg-secondary">No hecho</span>';
-                                }
-                                ?>
-                            </td>
-                            <td class="text-center">
-                                <a href="graficas_resultados.php?id=<?= $id ?>" class="btn btn-sm btn-outline-success">
-                                    <i class="bi bi-graph-up"></i>
-                                </a>
-                            </td>
-
-                        </tr>
-                    <?php endforeach; ?>
-
-                </tbody>
-            </table>
-
+        <div id="tabla" class="table-responsive shadow-sm rounded">
+            <table id="tabla-aspirantes"></table>
         </div>
+    </div>
     </div>
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 
+
+    <script>
+        let dt = null;
+
+        function loadTabla() {
+            const prueba = document.getElementById("filtro_prueba").value;
+
+            $.ajax({
+                url: `tabla_resultados.php?prueba=${prueba}&r=${Date.now()}`,
+                success: function(html) {
+
+                    if (dt) {
+                        dt.destroy();
+                        dt = null;
+                    }
+
+                    $("#tabla").html(html);
+
+                    dt = $("#tabla-aspirantes").DataTable({
+                        responsive: true,
+                        order: [[ 2, 'desc' ]],
+                        pageLength: 15,
+                        dom: 'rtip',
+                        language: {
+                            search: "",
+                            info: "Mostrando _START_ a _END_ de _TOTAL_ aspirantes",
+                            infoEmpty: "No hay aspirantes",
+                            infoFiltered: "(filtrado de _MAX_)",
+                            paginate: {
+                                previous: "Anterior",
+                                next: "Siguiente"
+                            }
+                        }
+                    });
+
+                    // aplicar búsqueda
+                    const txt = localStorage.getItem("searchtxt") || "";
+                    $("#search").val(txt);
+                    dt.search(txt).draw();
+                }
+            });
+            if ($.fn.DataTable.isDataTable("#tabla-aspirantes")) {
+                $("#tabla-aspirantes").DataTable().destroy();
+            }
+        }
+
+        $("#filtro_prueba").on("change", loadTabla);
+
+        $("#search").on("keyup", function() {
+            localStorage.setItem("searchtxt", this.value);
+            if (dt) dt.search(this.value).draw();
+        });
+
+        loadTabla();
     </script>
 
 </body>

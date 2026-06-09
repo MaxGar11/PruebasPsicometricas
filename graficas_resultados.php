@@ -557,6 +557,7 @@ foreach ($estenes_ordenados as $factor => $esten) {
         const dataPHP = <?= json_encode($chartData) ?>;
 
         const labels = ['D', 'I', 'S', 'C'];
+        const referencia = [40, 30, 80, 70];
 
         // Colores para cada tipo de gráfica
         const colores = {
@@ -629,7 +630,8 @@ foreach ($estenes_ordenados as $factor => $esten) {
                         pointHoverBorderColor: '#FFFFFF',
                         pointHoverBorderWidth: 2,
                         fill: false
-                    }]
+                    }
+                ]
                 },
                 options: {
                     responsive: true,
@@ -731,11 +733,11 @@ foreach ($estenes_ordenados as $factor => $esten) {
 
         // GRÁFICAS
 
-        // Factor Humano: porcentaje (0-100%) ---> puntajes brutos
+        // Factor Humano: porcentaje (0-100%) ---> tabla de referencia
         crearGraficaLinea(
             'graficaHumano',
-            'Perfil Factor Humano (FH)',
-            dataPHP.factorHumano,
+            'Factor Humano de Referencia (FH)',
+            referencia,
             'porcentaje',
             'factorHumano'
         );
